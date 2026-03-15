@@ -9,7 +9,7 @@ export function getStripe(): Stripe {
       apiVersion: '2023-10-16',
     })
   }
-  return stripeInstance
+  return stripeInstance!
 }
 
 export const PLANS = {

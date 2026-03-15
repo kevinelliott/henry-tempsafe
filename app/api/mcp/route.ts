@@ -77,20 +77,20 @@ export async function POST(req: NextRequest) {
       ])
 
       const now = Date.now()
-      const overdueStations = (stations || []).filter(station => {
-        const lastLog = (logs || []).filter(l => l.station_id === station.id).sort((a, b) => new Date(b.recorded_at).getTime() - new Date(a.recorded_at).getTime())[0]
+      const overdueStations = (stations || []).filter((station: any) => {
+        const lastLog = (logs || []).filter((l: any) => l.station_id === station.id).sort((a: any, b: any) => new Date(b.recorded_at).getTime() - new Date(a.recorded_at).getTime())[0]
         if (!lastLog) return true
         const hoursAgo = (now - new Date(lastLog.recorded_at).getTime()) / (1000 * 60 * 60)
         return hoursAgo > station.check_frequency_hours
       })
 
-      const violations = (logs || []).filter(l => !l.in_range)
-      const unresolvedViolations = violations.filter(l => !l.corrective_action_type)
+      const violations = (logs || []).filter((l: any) => !l.in_range)
+      const unresolvedViolations = violations.filter((l: any) => !l.corrective_action_type)
       const score = Math.max(0, 100 - (unresolvedViolations.length * 10) - (violations.length * 2))
 
       return NextResponse.json({
         compliance_score: Math.min(100, score),
-        overdue_stations: overdueStations.map(s => ({ id: s.id, name: s.name })),
+        overdue_stations: overdueStations.map((s: any) => ({ id: s.id, name: s.name })),
         violations_24h: violations.length,
         unresolved_violations: unresolvedViolations.length,
         total_logs_24h: (logs || []).length,
